@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenMontage — 60s Vice City Shorts</title>
+  <style>
+    :root { color-scheme: dark; --pink:#ff4fd8; --cyan:#2efcff; --gold:#ffd166; --bg:#070611; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:radial-gradient(circle at top,#24123f,#070611 60%); font-family:Inter,system-ui,sans-serif; color:white; }
+    .wrap { width:min(100vw,520px); padding:16px; }
+    .short { position:relative; aspect-ratio:9/16; overflow:hidden; border-radius:28px; background:#0b0920; box-shadow:0 30px 80px #000b; isolation:isolate; }
+    .sky, .road, .sun, .grid, .car, .headline, .caption, .timer, .hud, .palm { position:absolute; }
+    .sky { inset:0; background:linear-gradient(#22104a 0%,#76206d 38%,#ff7b45 55%,#090817 56%); animation:hue 60s linear infinite; }
+    .sun { width:190px; height:190px; border-radius:50%; left:50%; top:16%; transform:translateX(-50%); background:repeating-linear-gradient(0deg,var(--gold) 0 12px,transparent 12px 22px); filter:drop-shadow(0 0 45px #ff9b3d); opacity:.9; }
+    .grid { inset:55% -40% 0; background:linear-gradient(90deg,transparent 48%,#2efcff55 49% 51%,transparent 52%),linear-gradient(#2efcff44 1px,transparent 1px); background-size:90px 100%,100% 38px; transform:perspective(230px) rotateX(58deg); transform-origin:top; animation:grid 2s linear infinite; }
+    .road { inset:58% 12% 0; clip-path:polygon(42% 0,58% 0,100% 100%,0 100%); background:linear-gradient(#19192a,#050507); border-left:2px solid #ffffff33; border-right:2px solid #ffffff33; }
+    .road:after { content:""; position:absolute; inset:0 48%; background:repeating-linear-gradient(#fff 0 45px,transparent 45px 82px); animation:dash .6s linear infinite; }
+    .car { width:58%; height:15%; left:21%; bottom:10%; background:linear-gradient(145deg,#ff2d95,#6d38ff); clip-path:polygon(8% 50%,20% 18%,72% 18%,90% 45%,96% 78%,7% 78%); filter:drop-shadow(0 0 26px #ff4fd8); animation:car 1.25s ease-in-out infinite alternate; }
+    .car:before,.car:after { content:""; position:absolute; bottom:-6%; width:16%; aspect-ratio:1; border-radius:50%; background:#050507; border:6px solid #2efcff; }
+    .car:before { left:18%; } .car:after { right:14%; }
+    .palm { width:90px; height:260px; bottom:24%; background:linear-gradient(90deg,transparent 45%,#08050e 46% 54%,transparent 55%); filter:drop-shadow(0 0 16px #000); }
+    .palm:before { content:""; position:absolute; width:130px; height:90px; left:-18px; top:-10px; background:radial-gradient(ellipse at center,#071 0 15%,transparent 16%),conic-gradient(from 0deg,#071 0 14%,transparent 14% 18%,#0b7 18% 30%,transparent 30% 36%,#071 36% 52%,transparent 52% 58%,#0b7 58% 72%,transparent 72%); clip-path:ellipse(50% 45%); }
+    .p1 { left:2%; animation:sway 3s ease-in-out infinite; } .p2 { right:2%; transform:scaleX(-1); animation:sway 3.4s ease-in-out infinite reverse; }
+    .headline { top:7%; width:100%; text-align:center; font-size:clamp(30px,8vw,48px); line-height:.9; font-weight:900; letter-spacing:-.06em; text-transform:uppercase; text-shadow:0 0 18px #000,0 0 24px var(--pink); }
+    .headline span { color:var(--cyan); display:block; }
+    .caption { left:8%; right:8%; bottom:27%; padding:14px; border:1px solid #ffffff33; border-radius:18px; background:#0008; backdrop-filter:blur(10px); font-size:clamp(16px,4vw,23px); font-weight:800; text-align:center; text-transform:uppercase; }
+    .timer { top:18px; right:18px; padding:8px 10px; border-radius:999px; background:#0009; font-weight:800; color:var(--gold); }
+    .hud { left:18px; top:18px; padding:8px 10px; border-radius:999px; background:#0009; font-size:12px; letter-spacing:.14em; color:var(--cyan); }
+    .controls { display:flex; gap:10px; margin-top:14px; }
+    button, a { flex:1; border:1px solid #ffffff2b; background:#12101d; color:white; border-radius:14px; padding:12px; text-decoration:none; text-align:center; font-weight:800; cursor:pointer; }
+    .note { margin:12px 2px 0; color:#cfcbe0; font-size:13px; line-height:1.5; }
+    @keyframes grid { to { background-position:0 0,0 38px; } }
+    @keyframes dash { to { background-position:0 82px; } }
+    @keyframes car { from { transform:translateY(0) rotate(-1deg); } to { transform:translateY(-10px) rotate(1deg); } }
+    @keyframes sway { 50% { transform:rotate(2deg); } }
+    @keyframes hue { 50% { filter:hue-rotate(35deg) saturate(1.25); } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="short" aria-label="60 second GTA 6 inspired YouTube Shorts montage">
+      <div class="sky"></div><div class="sun"></div><div class="grid"></div><div class="road"></div>
+      <div class="palm p1"></div><div class="palm p2"></div><div class="car"></div>
+      <div class="hud">OPENMONTAGE</div><div class="timer" id="timer">0:60</div>
+      <h1 class="headline">GTA 6 <span>Hype Run</span></h1>
+      <div class="caption" id="caption">Vice lights. Fast cuts. No copyrighted footage.</div>
+    </section>
+    <div class="controls"><button id="restart">Restart 60s</button><a href="projects.html">Back to projects</a></div>
+    <p class="note">Original browser-rendered vertical montage concept for YouTube Shorts. Screen-record this 9:16 scene for a 60-second video without using official game clips, logos, or music.</p>
+  </main>
+  <script>
+    const captions = [
+      'Vice lights. Fast cuts. No copyrighted footage.', 'Neon streets incoming.', 'One minute of pure trailer energy.', 'Palm shadows and getaway dreams.', 'Drop your wildest theory below.', 'Subscribe for more AI edits.'
+    ];
+    const caption = document.getElementById('caption');
+    const timer = document.getElementById('timer');
+    let start = Date.now();
+    function tick() {
+      const elapsed = Math.min(60, Math.floor((Date.now() - start) / 1000));
+      timer.textContent = `0:${String(60 - elapsed).padStart(2, '0')}`;
+      caption.textContent = captions[Math.min(captions.length - 1, Math.floor(elapsed / 10))];
+      if (elapsed < 60) requestAnimationFrame(tick);
+    }
+    document.getElementById('restart').addEventListener('click', () => { start = Date.now(); tick(); });
+    tick();
+  </script>
+</body>
+</html>
